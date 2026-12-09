@@ -1,7 +1,7 @@
 defmodule Scriber.MixProject do
   use Mix.Project
 
-  @version "0.1.2"
+  @version "0.1.3"
   @source_url "https://github.com/jaman/scriber"
   @description "A roguelike drawn in real pixels, with a console inside it, on Cauldron."
 
@@ -33,13 +33,13 @@ defmodule Scriber.MixProject do
     [
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false},
-      family(:cauldron_core, "~> 0.4.0", "../cauldron/cauldron_core", []),
-      family(:cauldron_2d, "~> 0.4.0", "../cauldron/cauldron_2d", []),
-      family(:cauldron_2d_drafter, "~> 0.4.0", "../cauldron/cauldron_2d_drafter", []),
-      family(:drafter, "~> 0.4.0", "../drafter", []),
-      family(:tuning_fork, "~> 0.1.11", "../tuning_fork/tuning_fork", []),
-      family(:tuning_fork_speaker, "~> 0.1.11", "../tuning_fork/tuning_fork_speaker", []),
-      family(:french_curve, "~> 0.1.4", "../french_curve", override: true)
+      family(:cauldron_core, "~> 0.5.1", "../cauldron/cauldron_core", []),
+      family(:cauldron_2d, "~> 0.5.1", "../cauldron/cauldron_2d", []),
+      family(:cauldron_2d_drafter, "~> 0.5.0", "../cauldron/cauldron_2d_drafter", []),
+      family(:drafter, "~> 0.6.3", "../drafter", []),
+      family(:tuning_fork, "~> 0.2.0", "../tuning_fork/tuning_fork", []),
+      family(:tuning_fork_speaker, "~> 0.2.0", "../tuning_fork/tuning_fork_speaker", []),
+      family(:french_curve, "~> 0.3.0", "../french_curve", override: true)
     ]
   end
 
