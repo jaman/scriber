@@ -24,7 +24,7 @@ defmodule Scriber do
     * `:seed` — integer the whole run derives from. The same seed produces the same map and
       the same access codes, and names the run's directory on disk. Drawn from system entropy
       when omitted.
-    * `:record` — keep a `Cauldron2D.Replay` of the run in its world. Default `false`
+    * `:record` — keep a `Cauldron.Replay` of the run in its world. Default `false`
 
   ## Environment
 

@@ -33,8 +33,9 @@ defmodule Scriber.MixProject do
     [
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false},
-      family(:cauldron_2d, "~> 0.1.3", "../cauldron/cauldron_2d", []),
-      family(:cauldron_2d_drafter, "~> 0.1.3", "../cauldron/cauldron_2d_drafter", []),
+      family(:cauldron_core, "~> 0.4.0", "../cauldron/cauldron_core", []),
+      family(:cauldron_2d, "~> 0.4.0", "../cauldron/cauldron_2d", []),
+      family(:cauldron_2d_drafter, "~> 0.4.0", "../cauldron/cauldron_2d_drafter", []),
       family(:drafter, "~> 0.4.0", "../drafter", []),
       family(:tuning_fork, "~> 0.1.11", "../tuning_fork/tuning_fork", []),
       family(:tuning_fork_speaker, "~> 0.1.11", "../tuning_fork/tuning_fork_speaker", []),

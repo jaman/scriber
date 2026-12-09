@@ -1,7 +1,7 @@
 defmodule Scriber.WorldTest do
   use ExUnit.Case, async: true
 
-  alias Cauldron2D.Test, as: World
+  alias Cauldron.Test, as: World
   alias Scriber.{Forge, Game, Level}
 
   defp driver do

@@ -12,7 +12,7 @@ defmodule Scriber.Game do
   A turn that is accepted runs, in order: the player's action, then every living monster in
   id order — a husk only every other turn — then a recomputed field of view, then the death
   check. A monster strikes or moves in its turn, never both, and moves `speed` tiles; a
-  strike lands on `d10 > 1 + defence`, the player's too.
+  strike lands on `d10 > 1 + defense`, the player's too.
 
   ## Creatures
 
@@ -38,9 +38,9 @@ defmodule Scriber.Game do
   marker, and the caller then invokes `unseal/1`, which turns the `:gate` tile into a
   `:stair`.
 
-  ## As a `Cauldron2D.Game`
+  ## As a `Cauldron.Game`
 
-  A `Cauldron2D.World` started with `tick: :on_input` runs a game of this module one step
+  A `Cauldron.World` started with `tick: :on_input` runs a game of this module one step
   per input: `handle_input/3` keeps the actions newly pressed by the one player who joined
   first, and `step/2` turns each into a `command/2` — `actions/0` lists them, `command_for/1`
   says which command each is. `:use` descends on a stair and says so elsewhere;
@@ -60,10 +60,10 @@ defmodule Scriber.Game do
       |> Scriber.Game.command(:wait)
   """
 
-  @behaviour Cauldron2D.Game
+  @behaviour Cauldron.Game
 
+  alias Cauldron.Rng
   alias Cauldron2D.Grid.Fov
-  alias Cauldron2D.Rng
   alias Scriber.{Entity, Forge, Gear, Lattice, Level}
 
   @type status :: :playing | :dead | :escaped
@@ -120,7 +120,7 @@ defmodule Scriber.Game do
     weapon: :unarmed,
     owned: [],
     power_bonus: 0,
-    defence_bonus: 0,
+    defense_bonus: 0,
     stunned: %{},
     fuses: 0,
     decoys: 0,
@@ -188,20 +188,20 @@ defmodule Scriber.Game do
     end
   end
 
-  @impl Cauldron2D.Game
+  @impl Cauldron.Game
   def init(opts), do: new(opts)
 
-  @impl Cauldron2D.Game
+  @impl Cauldron.Game
   def join(%__MODULE__{player_id: nil} = game, id, _props), do: {:ok, %{game | player_id: id}}
   def join(%__MODULE__{} = game, _id, _props), do: {:ok, game}
 
-  @impl Cauldron2D.Game
+  @impl Cauldron.Game
   def leave(%__MODULE__{player_id: id} = game, id),
     do: %{game | player_id: nil, held: MapSet.new(), pressed: []}
 
   def leave(%__MODULE__{} = game, _id), do: game
 
-  @impl Cauldron2D.Game
+  @impl Cauldron.Game
   def handle_input(%__MODULE__{player_id: id} = game, id, %{held: held} = input) do
     fresh = held |> MapSet.difference(game.held) |> Enum.sort()
     %{game | held: held, pressed: game.pressed ++ fresh, aim: whole(Map.get(input, :aim))}
@@ -212,7 +212,7 @@ defmodule Scriber.Game do
   defp whole({x, y}), do: {round(x), round(y)}
   defp whole(nil), do: nil
 
-  @impl Cauldron2D.Game
+  @impl Cauldron.Game
   def step(%__MODULE__{pressed: pressed} = game, _dt) do
     Enum.reduce(pressed, %{game | pressed: []}, &press(&2, &1))
   end
@@ -248,10 +248,10 @@ defmodule Scriber.Game do
 
   defp forge(game, _action), do: game
 
-  @impl Cauldron2D.Game
+  @impl Cauldron.Game
   def view(%__MODULE__{} = game, _id), do: game
 
-  @impl Cauldron2D.Game
+  @impl Cauldron.Game
   def drain_events(%__MODULE__{events: events} = game),
     do: {Enum.reverse(events), %{game | events: []}}
 
@@ -297,7 +297,7 @@ defmodule Scriber.Game do
     {level, rng} = Level.build(game.rng, depth)
     player = keep_player(game, level.spawn)
 
-    %{
+    %__MODULE__{
       game
       | level: level,
         rng: rng,
@@ -632,15 +632,15 @@ defmodule Scriber.Game do
   def weapon(%__MODULE__{weapon: name}), do: Gear.fetch(name)
 
   @doc """
-  The player's effective `:power` and `:defence`, as the sidebar shows them.
+  The player's effective `:power` and `:defense`, as the sidebar shows them.
 
   Each is the value from the weapon in hand plus the matching purchased bonus. These are the
   numbers combat actually uses; `game.player.power` and `game.player.defense` are not.
   """
-  @spec stats(t()) :: %{power: pos_integer(), defence: non_neg_integer()}
+  @spec stats(t()) :: %{power: pos_integer(), defense: non_neg_integer()}
   def stats(%__MODULE__{} = game) do
     gear = Gear.fetch(game.weapon)
-    %{power: gear.power + game.power_bonus, defence: gear.defence + game.defence_bonus}
+    %{power: gear.power + game.power_bonus, defense: gear.defense + game.defense_bonus}
   end
 
   defp walk(%__MODULE__{} = game, target) do
@@ -811,9 +811,9 @@ defmodule Scriber.Game do
     end
   end
 
-  defp hit_roll(rng, armour) do
+  defp hit_roll(rng, armor) do
     {roll, rng} = Rng.dice(rng, 1, 10)
-    {roll > 1 + max(armour, 0), rng}
+    {roll > 1 + max(armor, 0), rng}
   end
 
   defp maybe_stun(game, _target, %{stun: chance}) when chance <= 0.0, do: game
@@ -857,9 +857,9 @@ defmodule Scriber.Game do
 
   defp damage_roll(rng, attacker, defender, pierce \\ 0) do
     {bonus, rng} = Rng.dice(rng, 1, 4)
-    armour = max(defender.defense - pierce, 0)
+    armor = max(defender.defense - pierce, 0)
 
-    {max(1, attacker.power + bonus - armour - 1), rng}
+    {max(1, attacker.power + bonus - armor - 1), rng}
   end
 
   defp end_turn(%__MODULE__{} = game) do
@@ -1046,7 +1046,7 @@ defmodule Scriber.Game do
 
   defp monster_attacks(%__MODULE__{} = game, entity) do
     weapon = Gear.fetch(game.weapon)
-    guard = %{game.player | defense: weapon.defence + game.defence_bonus}
+    guard = %{game.player | defense: weapon.defense + game.defense_bonus}
     {parried?, rng} = parry(game.rng, weapon)
     {hit?, rng} = hit_roll(rng, guard.defense)
 
@@ -1223,7 +1223,7 @@ defmodule Scriber.Game do
   Prepend `{text, tone}` to the message log.
 
   `:messages` is newest first and is capped at #{@max_messages} entries; older ones are
-  dropped. `tone` is a hint for the caller's colouring — `:system`, `:good`, `:hurt`,
+  dropped. `tone` is a hint for the caller's coloring — `:system`, `:good`, `:hurt`,
   `:warning` and `:combat` are the tones this module raises.
   """
   @spec announce(t(), String.t(), atom()) :: t()

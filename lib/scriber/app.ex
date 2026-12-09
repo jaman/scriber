@@ -2,7 +2,7 @@ defmodule Scriber.App do
   @moduledoc """
   The drafter application: layout, key handling, and where the game and the console meet.
 
-  The run is a `Scriber.Game` in a `Cauldron2D.World` of this player's own, started with
+  The run is a `Scriber.Game` in a `Cauldron.World` of this player's own, started with
   `tick: :on_input`: every key becomes an action sent as input, the world steps once on it,
   and the frame it sends back is what is drawn. This module translates a keystroke into an
   action and a game into a component tree, and owns the two side effects a turn can have —
@@ -49,14 +49,14 @@ defmodule Scriber.App do
   ## Mount props
 
     * `:seed` — the run's seed. Default: drawn from system entropy
-    * `:record` — keep a `Cauldron2D.Replay` of the run in the world. Default `false`
+    * `:record` — keep a `Cauldron.Replay` of the run in the world. Default `false`
     * `:sink` — the `TuningFork.Sink` the ambience plays through, as `Scriber.Sound.start/2`
       takes it. Default: the speaker
   """
 
   use Drafter.App, mouse_hover: false
 
-  alias Cauldron2D.{Player, World}
+  alias Cauldron.{Player, World}
   alias Scriber.{Art, Console, Game, Gear, Lattice, Renderer, Sound}
 
   @sidebar 28
@@ -451,7 +451,7 @@ defmodule Scriber.App do
 
   defp status_line(%{player: player} = game) do
     stats = Game.stats(game)
-    "#{player.hp}/#{player.max_hp} hp   dmg #{stats.power}   def #{stats.defence}"
+    "#{player.hp}/#{player.max_hp} hp   dmg #{stats.power}   def #{stats.defense}"
   end
 
   defp integrity(%{player: player}), do: player.hp / player.max_hp
@@ -478,12 +478,12 @@ defmodule Scriber.App do
     |> Enum.filter(fn {weapon, _key} -> weapon == :unarmed or weapon in game.owned end)
     |> Enum.map(fn {weapon, key} ->
       mark = if weapon == held, do: "»", else: " "
-      label(" #{mark} [#{key}] #{Gear.fetch(weapon).label}", style: %{fg: colour(weapon, held)})
+      label(" #{mark} [#{key}] #{Gear.fetch(weapon).label}", style: %{fg: color(weapon, held)})
     end)
   end
 
-  defp colour(weapon, held) when weapon == held, do: {245, 235, 200}
-  defp colour(_weapon, _held), do: {140, 140, 165}
+  defp color(weapon, held) when weapon == held, do: {245, 235, 200}
+  defp color(_weapon, _held), do: {140, 140, 165}
 
   defp nearby(%{entities: entities, visible: visible}) do
     entities

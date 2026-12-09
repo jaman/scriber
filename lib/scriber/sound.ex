@@ -1,9 +1,9 @@
 defmodule Scriber.Sound do
   @moduledoc """
-  The game's audio: a `Cauldron2D.Audio` instance of the application's own, the ambience
+  The game's audio: a `Cauldron.Audio` instance of the application's own, the ambience
   bed switched as the player descends, and the voice of every event `Scriber.Game` emits.
 
-  Playback, mixing and caching are `Cauldron2D.Audio`'s; the beds themselves are
+  Playback, mixing and caching are `Cauldron.Audio`'s; the beds themselves are
   `Scriber.Ambience`'s. What lives here is which bed belongs to which stratum, and what
   each event sounds like: footsteps, a creature's step and chatter and cry where it
   stands, the hit of each weapon on each kind of creature, misses, parries, stuns, deaths,
@@ -24,7 +24,7 @@ defmodule Scriber.Sound do
       Scriber.Sound.stop(audio)
   """
 
-  alias Cauldron2D.Audio
+  alias Cauldron.Audio
   alias Scriber.Ambience
   alias TuningFork.{Cache, Envelope, Voice}
 
@@ -33,7 +33,7 @@ defmodule Scriber.Sound do
   @doc """
   Start an audio instance linked to the caller and begin `depth`'s ambience.
 
-  `opts` are `Cauldron2D.Audio.start_link/1`'s, `:sink` above all; the stage's settings are
+  `opts` are `Cauldron.Audio.start_link/1`'s, `:sink` above all; the stage's settings are
   set here. Returns the instance, or `nil` when `SCRIBER_QUIET` is set.
   """
   @spec start(pos_integer(), keyword()) :: t()
@@ -119,7 +119,7 @@ defmodule Scriber.Sound do
   defp placed(event), do: event
 
   @doc "What an event sounds like: a voice, a run of `{delay_ms, voice}`, or `nil` for silence."
-  @spec voice(term()) :: Cauldron2D.Audio.sound()
+  @spec voice(term()) :: Cauldron.Audio.sound()
   def voice({:step, :scriber}), do: tone(:triangle, 160.0, 0.9, 0.05, 0.16)
 
   def voice({:step, :mite}),

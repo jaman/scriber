@@ -88,7 +88,7 @@ Four kinds, four verbs:
 | **process reaper** | sneak | fast, and hunts by sound: your footsteps within twelve tiles wake it; waiting is silent. From stratum 3 one guards the gate's room |
 
 A creature that has not seen you for five turns settles back to sleep, so retreat is a real
-move. Strikes miss — yours on `d10 > 1 + its defence`, theirs on yours — and a creature
+move. Strikes miss — yours on `d10 > 1 + its defense`, theirs on yours — and a creature
 strikes or moves in a turn, never both. Some carry a **fragment** of the gate's code (two,
 three, then four a stratum) and drop it where they die; `probe gate` at the console shows the
 characters in hand, `b6??9d??`, which is that much less to `grep` for.

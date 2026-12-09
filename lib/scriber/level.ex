@@ -17,19 +17,19 @@ defmodule Scriber.Level do
       is opened and shards are spent, see `Scriber.Console`
     * a **gate** at `:gate`, in the last room placed — the way down, solid until `unseal/1`
       turns it into a `:stair`
-    * the player's **spawn** at `:spawn`, the centre of the first room placed
+    * the player's **spawn** at `:spawn`, the center of the first room placed
 
   A gate cannot be opened from here; `Scriber.Console` accepts the access code and the caller
   then invokes `unseal/1`.
 
   ## Example
 
-      {level, rng} = Scriber.Level.build(Cauldron2D.Rng.new(7), 1)
+      {level, rng} = Scriber.Level.build(Cauldron.Rng.new(7), 1)
       Scriber.Level.at(level, level.spawn)
       #=> :floor
   """
 
-  alias Cauldron2D.Rng
+  alias Cauldron.Rng
 
   @type point :: {integer(), integer()}
   @type tile :: :rock | :wall | :floor | :door | :console | :gate | :stair
@@ -73,7 +73,7 @@ defmodule Scriber.Level do
   Rooms are placed by rejection: a fixed number of candidate rectangles are tried and each is
   kept only if it clears every room already placed by one tile. Rooms are then joined in
   placement order by L-shaped corridors, fixtures are placed, and every floor tile with no
-  neighbour gets a `:wall`. From stratum #{@doors_from} the corridor tile at each room's
+  neighbor gets a `:wall`. From stratum #{@doors_from} the corridor tile at each room's
   threshold is a `:door`, which blocks sight until it is opened by walking through it.
   Generation never fails — a crowded draw yields fewer rooms, and
   the degenerate case of no rooms at all yields a level with `spawn: {1, 1}` and no gate or
@@ -148,7 +148,7 @@ defmodule Scriber.Level do
   defp step(a, b) when a <= b, do: 1
   defp step(_a, _b), do: -1
 
-  @doc "The centre tile of a room rectangle, rounding down on both axes."
+  @doc "The center tile of a room rectangle, rounding down on both axes."
   @spec center(rect()) :: point()
   def center(room), do: {room.x + div(room.width, 2), room.y + div(room.height, 2)}
 
@@ -181,7 +181,7 @@ defmodule Scriber.Level do
     thresholds =
       for {point, :floor} <- tiles,
           not Enum.any?(rooms, &inside?(&1, point)),
-          Enum.any?(neighbours4(point), fn beside -> Enum.any?(rooms, &inside?(&1, beside)) end),
+          Enum.any?(neighbors4(point), fn beside -> Enum.any?(rooms, &inside?(&1, beside)) end),
           do: point
 
     %{level | tiles: Enum.reduce(thresholds, tiles, &Map.put(&2, &1, :door))}
@@ -190,7 +190,7 @@ defmodule Scriber.Level do
   defp inside?(room, {x, y}),
     do: x >= room.x and x < room.x + room.width and y >= room.y and y < room.y + room.height
 
-  defp neighbours4({x, y}), do: [{x + 1, y}, {x - 1, y}, {x, y + 1}, {x, y - 1}]
+  defp neighbors4({x, y}), do: [{x + 1, y}, {x - 1, y}, {x, y + 1}, {x, y - 1}]
 
   @doc "The level with the door at `point` opened: a floor tile, sight passing through. Any other tile is left alone."
   @spec open(t(), point()) :: t()
@@ -205,14 +205,14 @@ defmodule Scriber.Level do
     filled =
       tiles
       |> Map.keys()
-      |> Enum.flat_map(&neighbours8/1)
+      |> Enum.flat_map(&neighbors8/1)
       |> Enum.reduce(tiles, fn point, acc -> Map.put_new(acc, point, :wall) end)
       |> Map.reject(fn {{x, y}, _tile} -> x < 0 or y < 0 or x >= @width or y >= @height end)
 
     %{level | tiles: filled}
   end
 
-  defp neighbours8({x, y}) do
+  defp neighbors8({x, y}) do
     for dx <- -1..1//1, dy <- -1..1//1, {dx, dy} != {0, 0}, do: {x + dx, y + dy}
   end
 

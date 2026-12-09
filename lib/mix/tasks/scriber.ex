@@ -14,7 +14,7 @@ defmodule Mix.Tasks.Scriber do
     * `--mode` — string; stored as `config :scriber, :mode` before the run starts and read by
       `Scriber.Renderer`. `text` forces glyphs even where the terminal has pixels; `pixel`
       or a protocol name forces the image path.
-    * `--record` — keep a `Cauldron2D.Replay` of the run in its world.
+    * `--record` — keep a `Cauldron.Replay` of the run in its world.
   """
   @shortdoc "Play Scriber"
 

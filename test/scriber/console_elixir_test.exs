@@ -184,7 +184,7 @@ defmodule Scriber.ConsoleElixirTest do
       {listed, _} = run(console, game, "forge")
       text = said(listed)
 
-      for weapon <- ~w(two_hand shield daggers mace power defence patch) do
+      for weapon <- ~w(two_hand shield daggers mace power defense patch) do
         assert text =~ weapon
       end
 

@@ -6,17 +6,17 @@ defmodule Scriber.Gear do
 
     * `hits` — swings per attack; a later swing is skipped if an earlier one killed the target
     * `power` — replaces the attacker's own power for the roll
-    * `defence` — the player's mitigation while holding it
-    * `pierce` — armour the swing ignores
+    * `defense` — the player's mitigation while holding it
+    * `pierce` — armor the swing ignores
     * `parry` — probability in `0.0..1.0` of turning an incoming hit aside entirely
     * `stun` — probability in `0.0..1.0` that a hit costs the target its next action
 
-  Damage per swing is `max(1, power + d4 - max(target_defence - pierce, 0) - 1)`, and armour
-  applies to each swing separately, so a multi-hit weapon loses more to a heavily armoured
+  Damage per swing is `max(1, power + d4 - max(target_defense - pierce, 0) - 1)`, and armor
+  applies to each swing separately, so a multi-hit weapon loses more to a heavily armored
   target than a single-hit one of equal total power.
 
   Every weapon costs the same; the choice is which, not how much. Upgrades to power and
-  defence cost more the more of them have been bought.
+  defense cost more the more of them have been bought.
 
   ## Example
 
@@ -25,7 +25,7 @@ defmodule Scriber.Gear do
       Scriber.Gear.power_cost(2)
       #=> 75
 
-  `GEAR_DESIGN.md` at the repository root records the modelling behind these numbers.
+  `GEAR_DESIGN.md` at the repository root records the modeling behind these numbers.
   """
 
   @type name :: :unarmed | :two_hand | :shield | :daggers | :mace
@@ -35,7 +35,7 @@ defmodule Scriber.Gear do
           label: String.t(),
           hits: pos_integer(),
           power: pos_integer(),
-          defence: non_neg_integer(),
+          defense: non_neg_integer(),
           pierce: non_neg_integer(),
           parry: float(),
           stun: float(),
@@ -47,7 +47,7 @@ defmodule Scriber.Gear do
       label: "bare hands",
       hits: 1,
       power: 5,
-      defence: 1,
+      defense: 1,
       pierce: 0,
       parry: 0.0,
       stun: 0.0,
@@ -57,7 +57,7 @@ defmodule Scriber.Gear do
       label: "two-hand",
       hits: 1,
       power: 9,
-      defence: 0,
+      defense: 0,
       pierce: 0,
       parry: 0.0,
       stun: 0.0,
@@ -67,27 +67,27 @@ defmodule Scriber.Gear do
       label: "sword+shield",
       hits: 1,
       power: 6,
-      defence: 3,
+      defense: 3,
       pierce: 0,
       parry: 0.0,
       stun: 0.0,
-      blurb: "power 6, defence 3"
+      blurb: "power 6, defense 3"
     },
     daggers: %{
       label: "daggers",
       hits: 2,
       power: 4,
-      defence: 1,
+      defense: 1,
       pierce: 1,
       parry: 0.25,
       stun: 0.0,
-      blurb: "two hits, each ignoring 1 armour"
+      blurb: "two hits, each ignoring 1 armor"
     },
     mace: %{
       label: "mace",
       hits: 1,
       power: 7,
-      defence: 1,
+      defense: 1,
       pierce: 0,
       parry: 0.0,
       stun: 0.35,
@@ -99,7 +99,7 @@ defmodule Scriber.Gear do
   @patch_cost 12
   @tool_costs %{fuse: 15, decoy: 10, pulse: 25}
   @power_step 25
-  @defence_step 30
+  @defense_step 30
 
   @doc "Every equippable name, including `:unarmed`. Order is unspecified."
   @spec all() :: [name()]
@@ -158,10 +158,10 @@ defmodule Scriber.Gear do
   def power_cost(owned), do: @power_step * (owned + 1)
 
   @doc """
-  The shard price of the next point of defence, given `owned` points already bought.
+  The shard price of the next point of defense, given `owned` points already bought.
 
-  Rises linearly: `#{@defence_step} * (owned + 1)`.
+  Rises linearly: `#{@defense_step} * (owned + 1)`.
   """
-  @spec defence_cost(non_neg_integer()) :: pos_integer()
-  def defence_cost(owned), do: @defence_step * (owned + 1)
+  @spec defense_cost(non_neg_integer()) :: pos_integer()
+  def defense_cost(owned), do: @defense_step * (owned + 1)
 end

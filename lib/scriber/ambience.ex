@@ -31,7 +31,7 @@ defmodule Scriber.Ambience do
   @loudness 1_500
 
   @doc """
-  The bed for `depth` rendered to PCM and normalised to a fixed quiet loudness.
+  The bed for `depth` rendered to PCM and normalized to a fixed quiet loudness.
 
   `gain` scales every part before rendering. Rendering is expensive — far longer than the
   bed's own `duration/0` — so callers should cache the result rather than render per descent.
@@ -41,14 +41,14 @@ defmodule Scriber.Ambience do
     depth
     |> score(gain)
     |> Score.render(@rate)
-    |> Mixer.normalise(@loudness)
+    |> Mixer.normalize(@loudness)
   end
 
   @doc """
   The same bed as `loop/2`, as an unrendered `TuningFork.Score` for live playback.
 
-  `gain` scales every part. Playing this starts immediately where `loop/2` must synthesise
-  first, at the cost of the loudness normalisation `loop/2` applies; the playing stage's own
+  `gain` scales every part. Playing this starts immediately where `loop/2` must synthesize
+  first, at the cost of the loudness normalization `loop/2` applies; the playing stage's own
   reverb stands in for the per-part rooms.
   """
   @spec score(pos_integer(), float()) :: Score.t()

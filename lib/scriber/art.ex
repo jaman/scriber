@@ -6,7 +6,7 @@ defmodule Scriber.Art do
   decoded and no asset ships with the game.
 
   Each entry carries three renderings of the same thing, so text and pixel modes cannot
-  drift: the raster, a two-column glyph, and an RGB colour. The glyph is two columns wide
+  drift: the raster, a two-column glyph, and an RGB color. The glyph is two columns wide
   because one tile occupies two terminal cells.
 
   Terrain rasters (`:rock`, `:wall`, `:floor`, `:door`, `:console`, `:gate`, `:stair`) fill
@@ -30,7 +30,7 @@ defmodule Scriber.Art do
   @name :scriber
   @void {6, 7, 11}
 
-  @catalogue [
+  @catalog [
     {:rock, "  ", {6, 7, 11}},
     {:wall, "▓▓", {90, 98, 128}},
     {:floor, "· ", {60, 66, 88}},
@@ -57,12 +57,12 @@ defmodule Scriber.Art do
   @spec name() :: atom()
   def name, do: @name
 
-  @doc "Every art name in the catalogue, in drawing order."
+  @doc "Every art name in the catalog, in drawing order."
   @spec arts() :: [atom()]
-  def arts, do: Enum.map(@catalogue, &elem(&1, 0))
+  def arts, do: Enum.map(@catalog, &elem(&1, 0))
 
   @doc """
-  Draw every tile in the catalogue and install the atlas, returning `name/0`.
+  Draw every tile in the catalog and install the atlas, returning `name/0`.
 
   Installation is per-VM and idempotent: a second call finds the atlas already installed and
   draws nothing. Must be called before any surface using this atlas is rendered.
@@ -72,7 +72,7 @@ defmodule Scriber.Art do
     if Atlas.installed?(@name) do
       @name
     else
-      @catalogue
+      @catalog
       |> Enum.reduce(Atlas.new(@name, tile: @tile, void: @void), fn {art, glyph, color}, atlas ->
         Atlas.put(atlas, art, raster(art), glyph: glyph, color: color)
       end)

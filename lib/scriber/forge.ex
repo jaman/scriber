@@ -19,14 +19,14 @@ defmodule Scriber.Forge do
 
   @type outcome :: {:ok, Game.t(), String.t()} | {:error, String.t()}
 
-  @upgrades ["power", "defence", "patch", "fuse", "decoy", "pulse"]
+  @upgrades ["power", "defense", "patch", "fuse", "decoy", "pulse"]
   @tools %{
     "fuse" => {:fuse, :fuses, "thrown; stuns everything within a tile of where it lands"},
     "decoy" => {:decoy, :decoys, "thrown; a noise that draws what is awake for six turns"},
     "pulse" => {:pulse, :pulses, "stuns and throws back everything at arm's reach"}
   }
 
-  @doc "Every transaction as an action a `Cauldron2D.World` takes as input: `:buy_power`, `:buy_mace`, `:sell_mace`, ..."
+  @doc "Every transaction as an action a `Cauldron.World` takes as input: `:buy_power`, `:buy_mace`, `:sell_mace`, ..."
   @spec actions() :: [atom()]
   def actions do
     weapons = Enum.map(Gear.purchasable(), &to_string/1)
@@ -35,7 +35,7 @@ defmodule Scriber.Forge do
 
   @doc "The action for buying or selling `what` as the player typed it, or `nil` when the forge knows no such thing."
   @spec action(:buy | :sell, String.t()) :: atom() | nil
-  def action(:buy, "defense"), do: :buy_defence
+  def action(:buy, "defense"), do: :buy_defense
   def action(:buy, what) when what in @upgrades, do: :"buy_#{what}"
 
   def action(kind, what) do
@@ -60,7 +60,7 @@ defmodule Scriber.Forge do
   Everything the forge sells, priced for this game's current state.
 
   Returns one map per item, in listing order: the four weapons from `Scriber.Gear.purchasable/0`,
-  then `"power"`, `"defence"` and `"patch"`. Each has `:key` (the string `buy/2` accepts),
+  then `"power"`, `"defense"` and `"patch"`. Each has `:key` (the string `buy/2` accepts),
   `:cost` in shards, and `:blurb` describing it. Upgrade costs reflect how many points the
   player has already bought, and a weapon already owned says so in its blurb but is still
   listed at full price.
@@ -87,9 +87,9 @@ defmodule Scriber.Forge do
           blurb: "+1 damage (you are on +#{game.power_bonus}, probes included)"
         },
         %{
-          key: "defence",
-          cost: Gear.defence_cost(game.defence_bonus),
-          blurb: "+1 mitigation (you are on +#{game.defence_bonus})"
+          key: "defense",
+          cost: Gear.defense_cost(game.defense_bonus),
+          blurb: "+1 mitigation (you are on +#{game.defense_bonus})"
         },
         %{key: "patch", cost: Gear.patch_cost(), blurb: "+integrity when applied"}
       ] ++
@@ -100,11 +100,11 @@ defmodule Scriber.Forge do
   @doc """
   Buy one thing, named by the string the player typed.
 
-  Accepts `"power"`, `"defence"` (or `"defense"`), `"patch"`, `"fuse"`, `"decoy"`,
+  Accepts `"power"`, `"defense"` (or `"defence"`), `"patch"`, `"fuse"`, `"decoy"`,
   `"pulse"`, or anything
   `Scriber.Gear.parse/1` resolves to a weapon. On success the shards are debited and the
   purchase applied: a weapon is added to `:owned` but not equipped, `"power"` and
-  `"defence"` raise `:power_bonus` / `:defence_bonus` by one, `"patch"` adds one to
+  `"defense"` raise `:power_bonus` / `:defense_bonus` by one, `"patch"` adds one to
   `:patches`.
 
   Returns `{:error, message}`, leaving the game unchanged, when the name is unknown, when the
@@ -113,8 +113,8 @@ defmodule Scriber.Forge do
   """
   @spec buy(Game.t(), String.t()) :: outcome()
   def buy(%Game{} = game, "power"), do: upgrade(game, :power)
-  def buy(%Game{} = game, "defence"), do: upgrade(game, :defence)
-  def buy(%Game{} = game, "defense"), do: upgrade(game, :defence)
+  def buy(%Game{} = game, "defence"), do: upgrade(game, :defense)
+  def buy(%Game{} = game, "defense"), do: upgrade(game, :defense)
   def buy(%Game{} = game, "patch"), do: patch(game)
 
   def buy(%Game{} = game, key) when is_map_key(@tools, key),
@@ -131,7 +131,7 @@ defmodule Scriber.Forge do
   @doc """
   Sell a weapon back for `Scriber.Gear.resale/1` shards, removing it from `:owned`.
 
-  `what` is resolved by `Scriber.Gear.parse/1`. Only weapons can be sold — power and defence
+  `what` is resolved by `Scriber.Gear.parse/1`. Only weapons can be sold — power and defense
   upgrades and patches cannot.
 
   Returns `{:error, message}`, leaving the game unchanged, when the name is unknown, when it
@@ -189,14 +189,14 @@ defmodule Scriber.Forge do
     end
   end
 
-  defp upgrade(game, :defence) do
-    cost = Gear.defence_cost(game.defence_bonus)
+  defp upgrade(game, :defense) do
+    cost = Gear.defense_cost(game.defense_bonus)
 
     if game.shards < cost do
       short(game, cost)
     else
-      {:ok, spend(game, cost, defence_bonus: game.defence_bonus + 1),
-       "Defence +1. #{game.shards - cost} shards left."}
+      {:ok, spend(game, cost, defense_bonus: game.defense_bonus + 1),
+       "Defense +1. #{game.shards - cost} shards left."}
     end
   end
 

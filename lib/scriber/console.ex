@@ -50,7 +50,7 @@ defmodule Scriber.Console do
   @scrollback 500
 
   @doc """
-  A console rooted at `cwd`, labelled for stratum `stratum`, with its banner already in the
+  A console rooted at `cwd`, labeled for stratum `stratum`, with its banner already in the
   transcript.
 
   `cwd` should be the directory `Scriber.Lattice.prepare/2` returned. `stratum` is the depth
@@ -92,7 +92,7 @@ defmodule Scriber.Console do
   Run whatever is in the prompt buffer, returning `{console, game}`.
 
   The line is trimmed, echoed to the transcript, and split on whitespace. An empty line is
-  echoed and nothing else runs. An unrecognised command prints an error rather than raising,
+  echoed and nothing else runs. An unrecognized command prints an error rather than raising,
   as does any command whose files cannot be read.
 
   The returned console always has an empty `:input`. `game` is returned changed only by
@@ -125,7 +125,7 @@ defmodule Scriber.Console do
   Everything printed so far as `{text, tone}` pairs, oldest first.
 
   Tones are `:system`, `:prompt`, `:good`, `:bad`, `:dim` and `:plain`, for the caller to
-  colour. The transcript is capped, so the oldest lines of a long session are absent.
+  color. The transcript is capped, so the oldest lines of a long session are absent.
   """
   @spec transcript(t()) :: [{String.t(), atom()}]
   def transcript(%__MODULE__{lines: lines}), do: Enum.reverse(lines)

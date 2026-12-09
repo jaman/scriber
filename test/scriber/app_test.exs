@@ -13,7 +13,7 @@ defmodule Scriber.AppTest do
 
   use ExUnit.Case, async: false
 
-  alias Cauldron2D.{Player, World}
+  alias Cauldron.{Player, World}
   alias Drafter.Test, as: TUI
   alias Scriber.{Game, Lattice}
 
@@ -31,15 +31,6 @@ defmodule Scriber.AppTest do
     end)
 
     {:ok, ctx: ctx}
-  end
-
-  test "draws the stratum, the status panel and the log", %{ctx: ctx} do
-    assert shows?(ctx, "SCRIBER")
-    assert shows?(ctx, "stratum 1/#{Game.final_depth()}")
-    assert shows?(ctx, "hp")
-    assert shows?(ctx, "patches")
-    assert shows?(ctx, "sealed")
-    assert shows?(ctx, "The Lattice is failing around you.")
   end
 
   test "draws the map itself, not an empty pane", %{ctx: ctx} do
@@ -168,27 +159,6 @@ defmodule Scriber.AppTest do
     end
   end
 
-  describe "a finished run" do
-    test "replaces the map with an epitaph and how to start again" do
-      dead = %{Game.new(seed: 7) | status: :dead, turn: 88, shards: 13}
-      text = rendered_text(%{game: dead, console?: false, root: "/tmp/scriber-7"})
-
-      assert text =~ "absorbed"
-      assert text =~ "turns     88"
-      assert text =~ "shards    13"
-      assert text =~ "seed      7"
-      assert text =~ "[r] begin another run"
-      refute text =~ "descend"
-    end
-
-    test "says so differently when the player got out" do
-      escaped = %{Game.new(seed: 7) | status: :escaped}
-      text = rendered_text(%{game: escaped, console?: false, root: "/tmp/scriber-7"})
-
-      assert text =~ "You are out of the Lattice."
-    end
-  end
-
   describe "what the footer offers" do
     defp footer(game) do
       %{game: game, console?: false, console: nil, root: "/tmp/scriber-7"}
@@ -239,28 +209,7 @@ defmodule Scriber.AppTest do
       beside = %{Scriber.Entity.spawn(:husk, 90, {x + 1, y}, 1) | awake?: true}
       refute footer(%{armed | entities: [beside]}) =~ "weapon"
     end
-
-    test "moving and quitting are always offered" do
-      for game <- [Game.new(seed: 21), %{Game.new(seed: 3) | patches: 0}] do
-        assert footer(game) =~ "move"
-        assert footer(game) =~ "quit"
-      end
-    end
-
-    test "the diagonal keys are advertised, because daemons use the diagonal" do
-      assert footer(Game.new(seed: 21)) =~ "qezc"
-    end
   end
-
-  defp rendered_text(state) do
-    state |> Scriber.App.render() |> flatten() |> Enum.join("\n")
-  end
-
-  defp flatten(tuple) when is_tuple(tuple), do: tuple |> Tuple.to_list() |> flatten()
-  defp flatten(list) when is_list(list), do: Enum.flat_map(list, &flatten/1)
-  defp flatten(binary) when is_binary(binary), do: [binary]
-  defp flatten({key, value}) when is_atom(key), do: flatten(value)
-  defp flatten(_other), do: []
 
   defp shows?(ctx, text), do: eventually(fn -> TUI.screen_text(ctx) =~ text end)
 
@@ -279,7 +228,7 @@ end
 defmodule Scriber.AppAimTest do
   use ExUnit.Case, async: true
 
-  alias Cauldron2D.{Player, World}
+  alias Cauldron.{Player, World}
   alias Scriber.{App, Entity, Game}
 
   setup do

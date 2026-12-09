@@ -50,7 +50,7 @@ iTerm2 or sixel, as `Cauldron2D.Renderer` detects it or `SCRIBER_MODE` forces it
 
 Tiles are two terminal cells wide and one tall. Cells are about twice as tall as they are
 wide, so a square tile drawn across two of them stays square. Terminals with no pixel
-protocol get two-cell coloured glyphs from the same atlas, so the two renderings cannot
+protocol get two-cell colored glyphs from the same atlas, so the two renderings cannot
 disagree about what is visible.
 
 ## Sound
